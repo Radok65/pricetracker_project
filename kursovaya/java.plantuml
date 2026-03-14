@@ -1,0 +1,395 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+class AuthController {
+  - userService: UserService
+  - userDetailsService: MongoUserDetailsService
+  - productService: ProductService
+  - logger: Logger
+  - authenticationManager: AuthenticationManager
+  - jwtUtil: JwtUtil
+  + getCurrentUser(): ResponseEntity<?>
+  + removeFromWatchlist(ObjectId, ObjectId): ResponseEntity<?>
+  + addToWatchlist(ObjectId, Map<String, String>): ResponseEntity<?>
+  + getWatchlist(ObjectId): ResponseEntity<?>
+  + registerUser(User): ResponseEntity<?>
+  - getAuthenticatedUserAndCheckAccess(ObjectId): User
+  + createAuthenticationToken(AuthenticationRequestDTO): ResponseEntity<?>
+}
+class AuthenticationRequestDTO {
+  - password: String
+  - email: String
+  + getEmail(): String
+  + getPassword(): String
+  + setEmail(String): void
+  + setPassword(String): void
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+  + toString(): String
+}
+class Category {
+  - description: String
+  - id: ObjectId
+  - name: String
+  + getDescription(): String
+  + getId(): ObjectId
+  + toString(): String
+  + getName(): String
+  + setId(ObjectId): void
+  + setName(String): void
+  + setDescription(String): void
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+}
+class CategoryController {
+  - categoryService: CategoryService
+  + getCategoriesWithProducts(): ResponseEntity<List<CategoryWithProductsDTO>>
+  + getCategoryById(ObjectId): ResponseEntity<Category>
+  + deleteCategory(ObjectId): ResponseEntity<HttpStatus>
+  + getAllCategories(): ResponseEntity<List<Category>>
+  + createCategory(Category): ResponseEntity<Category>
+  + updateCategory(ObjectId, Category): ResponseEntity<Category>
+}
+interface CategoryRepository << interface >>
+class CategoryService {
+  - productRepository: ProductRepository
+  - categoryRepository: CategoryRepository
+  + getCategoryById(ObjectId): Optional<Category>
+  + deleteCategory(ObjectId): boolean
+  + getAllCategories(): List<Category>
+  + updateCategory(ObjectId, Category): Optional<Category>
+  + getCategoriesWithProducts(): List<CategoryWithProductsDTO>
+  + createCategory(Category): Category
+}
+class CategoryWithProductsDTO {
+  - description: String
+  - products: List<Product>
+  - id: ObjectId
+  - name: String
+  + getName(): String
+  # canEqual(Object): boolean
+  + toString(): String
+  + getId(): ObjectId
+  + getDescription(): String
+  + getProducts(): List<Product>
+  + setId(ObjectId): void
+  + setName(String): void
+  + setDescription(String): void
+  + setProducts(List<Product>): void
+  + equals(Object): boolean
+  + hashCode(): int
+}
+class CorsConfig {
+  + corsConfigurer(): WebMvcConfigurer
+}
+class FileStorageService {
+  - fileStorageLocation: Path
+  + storeFile(MultipartFile): String
+  + deleteFile(String): void
+}
+class FiveElementScraperService {
+  - logger: Logger
+  - PRICE_SELECTORS: List<String>
+  - STORE_ID: String
+  - driver: WebDriver
+  + getStoreId(): String
+  + shutdown(): void
+  + scrapePrice(String): BigDecimal
+  - initializeDriver(): void
+}
+class JwtRequestFilter {
+  - jwtUtil: JwtUtil
+  - userDetailsService: MongoUserDetailsService
+  # doFilterInternal(HttpServletRequest, HttpServletResponse, FilterChain): void
+}
+class JwtUtil {
+  - secret: String
+  - jwtExpirationMs: long
+  - logger: Logger
+  + generateToken(UserDetails): String
+  - createToken(Map<String, Object>, String): String
+  - getSigningKey(): SecretKey
+  + extractUsername(String): String
+  + extractExpiration(String): Date
+  - extractAllClaims(String): Claims
+  - isTokenExpired(String): Boolean
+  + validateToken(String, UserDetails): Boolean
+  + extractClaim(String, Function<Claims, T>): T
+}
+class KursovayaApplication {
+  + main(String[]): void
+}
+class MongoUserDetailsService {
+  - userRepository: UserRepository
+  + loadUserByUsername(String): UserDetails
+}
+class MvcConfig {
+  - uploadPath: String
+  + addResourceHandlers(ResourceHandlerRegistry): void
+}
+class OnlinerScraperService {
+  - logger: Logger
+  - driver: WebDriver
+  - STORE_ID: String
+  - PRICE_SELECTORS: List<String>
+  + shutdown(): void
+  - initializeDriver(): void
+  + getStoreId(): String
+  + scrapePrice(String): BigDecimal
+}
+class PriceHistoryRequestDTO {
+  - price: BigDecimal
+  - date: Date
+  + getPrice(): BigDecimal
+  + getDate(): Date
+  + setPrice(BigDecimal): void
+  + setDate(Date): void
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+  + toString(): String
+}
+class Product {
+  - reviewIds: List<Review>
+  - categoryId: ObjectId
+  - currentPrice: BigDecimal
+  - bestPriceSource: String
+  - image: String
+  - sources: List<SourceInfo>
+  - id: ObjectId
+  - name: String
+  - description: String
+  - averageRating: Double
+  - priceHistoryBySource: Map<String, List<PriceHistoryEntry>>
+  + setName(String): void
+  + setImage(String): void
+  + getId(): ObjectId
+  + getName(): String
+  + setReviewIds(List<Review>): void
+  + getCategoryId(): ObjectId
+  + getCurrentPrice(): BigDecimal
+  + getBestPriceSource(): String
+  + setDescription(String): void
+  + hashCode(): int
+  + getDescription(): String
+  + getPriceHistoryBySource(): Map<String, List<PriceHistoryEntry>>
+  + setBestPriceSource(String): void
+  + equals(Object): boolean
+  + setCategoryId(ObjectId): void
+  # canEqual(Object): boolean
+  + toString(): String
+  + getImage(): String
+  + getSources(): List<SourceInfo>
+  + setCurrentPrice(BigDecimal): void
+  + setSources(List<SourceInfo>): void
+  + getAverageRating(): Double
+  + setAverageRating(Double): void
+  + setPriceHistoryBySource(Map<String, List<PriceHistoryEntry>>): void
+  + getReviewIds(): List<Review>
+  + setId(ObjectId): void
+  + addSource(String, String): void
+  + addPriceHistory(String, Date, BigDecimal): void
+}
+class ProductController {
+  - STORE_ID_AMDBY: String
+  - logger: Logger
+  - productService: ProductService
+  - STORE_ID_NEWTOWN: String
+  - STORE_ID_ELECTROSILA: String
+  - STORE_ID_5ELEMENT: String
+  - fileStorageService: FileStorageService
+  - STORE_ID_21VEK: String
+  - STORE_ID_ONLINER: String
+  + deleteProduct(ObjectId): ResponseEntity<?>
+  + addPriceHistoryEntry(ObjectId, PriceHistoryRequestDTO): ResponseEntity<?>
+  + getSingleProduct(ObjectId): ResponseEntity<Product>
+  + addProduct(String, String, BigDecimal, String, MultipartFile, String, String, String, String, String, String): ResponseEntity<?>
+  + getProductsByCategory(ObjectId): ResponseEntity<List<Product>>
+  + updateProduct(ObjectId, String, BigDecimal, String, String, String, String, String, String, String, MultipartFile): ResponseEntity<?>
+  + getAllProducts(): ResponseEntity<List<Product>>
+}
+interface ProductRepository << interface >> {
+  + findAllWithSources(): List<Product>
+  + findByCategoryId(ObjectId): List<Product>
+  + findBySourceUrl(String): Optional<Product>
+}
+class ProductService {
+  - logger: Logger
+  - productRepository: ProductRepository
+  + deleteProduct(ObjectId): void
+  + productsByCategory(ObjectId): List<Product>
+  + findBySourceUrl(String): Optional<Product>
+  + singleProduct(ObjectId): Optional<Product>
+  + saveProduct(Product): Product
+  + findAllProductsToUpdate(): List<Product>
+  + allProducts(): List<Product>
+}
+class Review {
+  - comment: String
+  - id: ObjectId
+  - rating: Integer
+  - productId: ObjectId
+  - userName: String
+  - createdAt: Date
+  - userId: ObjectId
+  + getUserName(): String
+  + hashCode(): int
+  + getId(): ObjectId
+  + getProductId(): ObjectId
+  + getUserId(): ObjectId
+  + getComment(): String
+  + getRating(): Integer
+  + setUserId(ObjectId): void
+  + setUserName(String): void
+  + toString(): String
+  + setProductId(ObjectId): void
+  + setRating(Integer): void
+  + equals(Object): boolean
+  + getCreatedAt(): Date
+  # canEqual(Object): boolean
+  + setId(ObjectId): void
+  + setComment(String): void
+  + setCreatedAt(Date): void
+}
+class ReviewController {
+  - reviewService: ReviewService
+  + getReviewsByProductId(String): ResponseEntity<?>
+  + createReview(String, ReviewDTO): ResponseEntity<?>
+}
+class ReviewDTO {
+  - productId: String
+  - comment: String
+  - rating: Integer
+  + getComment(): String
+  + getRating(): Integer
+  + getProductId(): String
+  + setComment(String): void
+  + setRating(Integer): void
+  + setProductId(String): void
+  + equals(Object): boolean
+  # canEqual(Object): boolean
+  + hashCode(): int
+  + toString(): String
+}
+interface ReviewRepository << interface >> {
+  + findByProductId(ObjectId): List<Review>
+}
+class ReviewService {
+  - mongoTemplate: MongoTemplate
+  - productRepository: ProductRepository
+  - reviewRepository: ReviewRepository
+  + createReview(ReviewDTO): Review
+  + getReviewsByProductId(ObjectId): List<Review>
+}
+class ScheduledTasks {
+  - scraperFactory: ScraperFactory
+  - logger: Logger
+  - productService: ProductService
+  + updateAllProductPrices(): void
+}
+class ScraperFactory {
+  - scrapers: Map<String, WebsiteScraper>
+  + getScraper(String): Optional<WebsiteScraper>
+}
+class SecurityConfig {
+  - jwtRequestFilter: JwtRequestFilter
+  - mongoUserDetailsService: MongoUserDetailsService
+  ~ corsConfigurationSource(): CorsConfigurationSource
+  + authenticationManager(AuthenticationConfiguration): AuthenticationManager
+  + filterChain(HttpSecurity): SecurityFilterChain
+  + passwordEncoder(): PasswordEncoder
+}
+class TwentyFirstVekScraperService {
+  - driver: WebDriver
+  - STORE_ID: String
+  - PRICE_SELECTORS: List<String>
+  - logger: Logger
+  - initializeDriver(): void
+  + getStoreId(): String
+  + scrapePrice(String): BigDecimal
+  + shutdown(): void
+}
+class User {
+  - email: String
+  - role: String
+  - name: String
+  - watchlist: List<Product>
+  - password: String
+  - id: ObjectId
+  + equals(Object): boolean
+  + setPassword(String): void
+  + setWatchlist(List<Product>): void
+  + getId(): ObjectId
+  + getName(): String
+  + hashCode(): int
+  + getEmail(): String
+  + getPassword(): String
+  # canEqual(Object): boolean
+  + setRole(String): void
+  + getRole(): String
+  + getWatchlist(): List<Product>
+  + setEmail(String): void
+  + setId(ObjectId): void
+  + setName(String): void
+  + toString(): String
+  + isAccountNonLocked(): boolean
+  + isEnabled(): boolean
+  + getUsername(): String
+  + isAccountNonExpired(): boolean
+  + getAuthorities(): Collection<GrantedAuthority>
+  + isCredentialsNonExpired(): boolean
+}
+interface UserRepository << interface >> {
+  + findByEmail(String): Optional<User>
+}
+class UserService {
+  - userRepository: UserRepository
+  - passwordEncoder: PasswordEncoder
+  + saveUser(User): User
+  + findByEmail(String): Optional<User>
+  + findById(ObjectId): Optional<User>
+  + registerUser(User): User
+}
+interface WebsiteScraper << interface >> {
+  + scrapePrice(String): BigDecimal
+  + shutdown(): void
+  + getStoreId(): String
+}
+
+AuthController               "1" *-[#595959,plain]-> "jwtUtil\n1" JwtUtil                      
+AuthController               "1" *-[#595959,plain]-> "userDetailsService\n1" MongoUserDetailsService      
+AuthController               "1" *-[#595959,plain]-> "productService\n1" ProductService               
+AuthController               "1" *-[#595959,plain]-> "userService\n1" UserService                  
+CategoryController           "1" *-[#595959,plain]-> "categoryService\n1" CategoryService              
+CategoryService              "1" *-[#595959,plain]-> "categoryRepository\n1" CategoryRepository           
+CategoryService               -[#595959,dashed]->  CategoryWithProductsDTO      : "«create»"
+CategoryService              "1" *-[#595959,plain]-> "productRepository\n1" ProductRepository            
+CategoryWithProductsDTO      "1" *-[#595959,plain]-> "products\n*" Product                      
+FiveElementScraperService     -[#008200,dashed]-^  WebsiteScraper               
+JwtRequestFilter             "1" *-[#595959,plain]-> "jwtUtil\n1" JwtUtil                      
+JwtRequestFilter             "1" *-[#595959,plain]-> "userDetailsService\n1" MongoUserDetailsService      
+MongoUserDetailsService      "1" *-[#595959,plain]-> "userRepository\n1" UserRepository               
+OnlinerScraperService         -[#008200,dashed]-^  WebsiteScraper               
+Product                      "1" *-[#595959,plain]-> "reviewIds\n*" Review                       
+ProductController            "1" *-[#595959,plain]-> "fileStorageService\n1" FileStorageService           
+ProductController             -[#595959,dashed]->  Product                      : "«create»"
+ProductController            "1" *-[#595959,plain]-> "productService\n1" ProductService               
+ProductService               "1" *-[#595959,plain]-> "productRepository\n1" ProductRepository            
+ReviewController             "1" *-[#595959,plain]-> "reviewService\n1" ReviewService                
+ReviewService                "1" *-[#595959,plain]-> "productRepository\n1" ProductRepository            
+ReviewService                 -[#595959,dashed]->  Review                       : "«create»"
+ReviewService                "1" *-[#595959,plain]-> "reviewRepository\n1" ReviewRepository             
+ScheduledTasks               "1" *-[#595959,plain]-> "productService\n1" ProductService               
+ScheduledTasks               "1" *-[#595959,plain]-> "scraperFactory\n1" ScraperFactory               
+ScraperFactory               "1" *-[#595959,plain]-> "scrapers\n*" WebsiteScraper               
+SecurityConfig               "1" *-[#595959,plain]-> "jwtRequestFilter\n1" JwtRequestFilter             
+SecurityConfig               "1" *-[#595959,plain]-> "mongoUserDetailsService\n1" MongoUserDetailsService      
+TwentyFirstVekScraperService  -[#008200,dashed]-^  WebsiteScraper               
+User                         "1" *-[#595959,plain]-> "watchlist\n*" Product                      
+UserService                  "1" *-[#595959,plain]-> "userRepository\n1" UserRepository               
+@enduml
