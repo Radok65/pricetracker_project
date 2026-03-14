@@ -1,0 +1,142 @@
+.collectionCard {
+  border-radius: 20px;
+  background: var(--Background, #2b2b2b);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  align-items: center; 
+  flex-grow: 1;
+  width: 264px;
+  padding: 20px; 
+}
+
+.photosNumberOfAdditionalNfTs {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  color: #fff;
+  white-space: nowrap;
+  text-align: center;
+  text-transform: capitalize;
+  justify-content: start;
+  font: 700 22px/1.6 Space Mono, -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+@media (max-width: 991px) {
+  .photosNumberOfAdditionalNfTs {
+    white-space: initial;
+  }
+
+  .collectionCard {
+    width: 100%; 
+    margin: 10px 0; 
+  }
+}
+
+.mainImage {
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  width: 100%;
+  border-radius: 20px;
+  transition: transform 0.3s ease; 
+}
+
+.mainImage:hover {
+  transform: scale(1.05); 
+}
+
+.imageRow {
+  display: flex;
+  margin-top: 15px;
+  width: 100%;
+  align-items: center; 
+  gap: 15px;
+  justify-content: space-between; 
+}
+
+@media (max-width: 991px) {
+  .imageRow {
+    flex-wrap: wrap; 
+  }
+}
+
+.smallImage {
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  width: 100px; 
+  border-radius: 20px;
+  flex: 1;
+  flex-basis: 30px;
+  transition: transform 0.3s ease; 
+}
+
+.smallImage:hover {
+  transform: scale(1.05); 
+}
+
+.additionalNfTs {
+  border-radius: 20px;
+  background: var(--Call-to-Action, #a259ff);
+  min-height: 100px;
+  width: 100px;
+  height: 100px;
+  flex: 1;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 991px) {
+  .additionalNfTs {
+    white-space: initial;
+  }
+}
+
+.collectionInfo {
+  display: flex;
+  margin-top: 15px;
+  width: 100%;
+  flex-direction: column;
+  justify-content: start;
+}
+
+.collectionName {
+  color: #fff;
+  text-transform: capitalize;
+  font: 600 22px/1.4 Work Sans, -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+.artistCard {
+  border-radius: 20px;
+  display: flex;
+  margin-top: 10px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between; 
+  gap: 12px;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.avatarImage {
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: center;
+  width: 24px;
+}
+
+.artistName {
+  color: #fff;
+  flex: 1;
+  flex-basis: 0%;
+  font: 400 16px/1.4 Work Sans, -apple-system, Roboto, Helvetica, sans-serif;
+}

@@ -1,0 +1,37 @@
+.categoryContainer {
+  margin: 10px 0;
+  padding: 15px;
+  background-color: #343434;
+  border-radius: 20px;
+}
+
+.categoryTitle {
+  font-size: 34px;
+  margin-bottom: 16px;
+  color: #ffffff;
+  text-align: center;
+  font-family: 'Comfortaa', sans-serif;
+  font-weight: 700;
+  
+}
+
+.productsGrid {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 20px; 
+  justify-content: center; 
+  padding: 20px;
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('../../../Assets/fonts/Comfortaa/Comfortaa.ttf') format('truetype');
+  font-weight: 101;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../../Assets/fonts/Roboto_Mono/RobotoMono.ttf') format('truetype');
+  font-weight: 102;
+  font-style: normal;
+}

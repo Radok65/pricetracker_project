@@ -1,0 +1,16 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  color: white;
+}
+
+.main-content {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+  background-color: #515050; 
+  background-color: #515050;
+}

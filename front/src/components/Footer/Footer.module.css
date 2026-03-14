@@ -1,0 +1,173 @@
+.footer {
+  align-items: center;
+  background: var(--Background---Secondary, #3b3b3b);
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  justify-content: center; 
+  padding: 40px 115px;
+  margin-top: 2px;
+  border-radius: 20px;
+  font-family: Comfortaa, sans-serif;
+}
+
+@media (max-width: 991px) {
+  .footer {
+    padding: 20px 40px;
+  }
+
+  .footerInfo {
+    flex-direction: column; 
+    align-items: center;
+    text-align: center; 
+  }
+
+  .name {
+    font-size: 28px;
+    margin-left: 0;
+    margin-bottom: 20px;
+    color: white; 
+  }
+
+  .logoImage {
+    width: 80px;
+  }
+
+  .footerBottom {
+    width: 100%;
+    text-align: center;
+  }
+
+  .subscribeSection,
+  .nftMarketplaceInfo,
+  .additionalInfo,
+  .communityInfo {
+    width: 100%;
+    padding: 10px 0;
+    text-align: center; 
+  }
+
+  .subscribeButton {
+    width: 100%;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 15px 20px;
+  }
+
+  .footerInfo {
+    width: 100%;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center; 
+  }
+
+  .nftMarketplaceInfo, 
+  .additionalInfo, 
+  .communityInfo, 
+  .subscribeSection {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: center; 
+  }
+
+  .footerBottom {
+    width: 100%;
+    text-align: center; 
+  }
+
+  .subscribeButton {
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .divider {
+    margin: 20px 0;
+  }
+}
+
+.name {
+  font-size: 32px; 
+  font-weight: 700; 
+  padding-left: 20px;
+  color: white; 
+  font-family: 'Comfortaa', -apple-system, Roboto, Helvetica, sans-serif; 
+}
+
+.logoImage {
+  width: 100px;
+  height: auto; 
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ccc; 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+  
+}
+
+.logoImage:hover {
+  transform: scale(1.1); 
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4); 
+}
+
+.footerInfo {
+  display: flex;
+  align-items: center;
+  flex-direction: column; 
+  justify-content: center; 
+  flex-wrap: wrap;
+  width: 100%; 
+  font-family: Roboto, sans-serif;
+}
+
+.nftMarketplaceInfo {
+  display: flex;
+  min-width: 240px;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  width: 327px;
+  font-family: Roboto, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+.subscribeSection {
+  display: flex;
+  min-width: 240px;
+  text-align: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; 
+  width: 420px;
+  color: white;
+}
+
+
+.footerBottom {
+  display: flex;
+  margin-top: 30px;
+  max-width: 100%;
+  width: 1049px;
+  flex-direction: column;
+  color: white; 
+  justify-content: center;
+  text-align: center; 
+  font: 400 12px/1.1 Comfortaa, -apple-system, Roboto, Helvetica, sans-serif;
+}
+
+.divider {
+  background-color: #858584;
+  min-height: 0px;
+  width: 100%;
+  border: 1px solid rgba(133, 133, 132, 1);
+}
+
+.copyright {
+  margin-top: 20px;
+  text-align: center;
+  color: white; 
+}

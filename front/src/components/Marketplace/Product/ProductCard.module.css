@@ -1,0 +1,80 @@
+.productCard {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+  max-width: 250px; 
+  margin: 10px auto; 
+  min-width: 235px;
+  font-family: 'Comfortaa' sans-serif;
+}
+.nostyle {
+  text-decoration: none;
+  color:black;
+}
+.nostyle:hover {
+  text-decoration: none;
+  color:black;
+}
+.productCard:hover {
+  transform: scale(1.01);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.productImage {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.productName {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+  font-family: 'Comfortaa' sans-serif;
+}
+
+.productDescription {
+  font-size: 14px;
+  color: #494949;
+  margin-bottom: 10px;
+  font-family: 'Roboto' sans-serif;
+}
+
+.productPrices {
+  font-size: 16px;
+  color: #28a745;
+  font-weight: bold;
+}
+
+.productPriceHistory {
+  font-size: 14px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.productsGrid {
+  display: flex;
+  flex-wrap: wrap; 
+  gap: 20px; 
+  justify-content: center; 
+  padding: 20px;
+}
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('../../../Assets/fonts/Comfortaa/Comfortaa.ttf') format('truetype');
+  font-weight: 101;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../../Assets/fonts/Roboto_Mono/RobotoMono.ttf') format('truetype');
+  font-weight: 102;
+  font-style: normal;
+}

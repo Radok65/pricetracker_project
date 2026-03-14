@@ -1,0 +1,16 @@
+/*MarketplacePage.module.css*/
+.aboutContainer {
+    text-align: center; 
+}
+
+.logoImage {
+    align-self: stretch;
+    display: flex;
+    min-width: 240px;
+    align-items: center;
+    gap: 10px;
+    justify-content: start;
+    width: 243px;
+    margin: auto 0;
+    border-radius: 50%;
+}

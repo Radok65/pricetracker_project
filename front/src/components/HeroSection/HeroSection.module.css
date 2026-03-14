@@ -1,0 +1,326 @@
+/* Hero Section Styles */
+.heroSection {
+  justify-content: center;
+  align-items: center;
+  background: var(--Background, #2b2b2b);
+  display: flex;
+  width: 100%;
+  gap: 30px;
+  padding: 80px 115px;
+  margin-top: 5px;
+  border-radius: 20px;
+}
+.links{
+  text-decoration: none;
+  color: white;
+}
+.links:hover{
+  text-decoration: none;
+  color: white;
+}
+
+.heroSectionFrame {
+  align-self: stretch;
+  display: flex;
+  min-width: 240px;
+  width: 100%; 
+  align-items: start;
+  gap: 30px;
+  justify-content: start;
+  flex-wrap: wrap; 
+  margin: auto; 
+}
+
+.heroTextButtons {
+  display: flex;
+  min-width: 240px;
+  flex-direction: column;
+  color: var(--White, #fff);
+  justify-content: start;
+  flex: 1;
+  flex-basis: 0%;
+}
+
+.headlineSubhead {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  font-family: Roboto, sans-serif;
+}
+
+.headline {
+  font-size: 67px;
+  font-weight: 600;
+  line-height: 74px;
+  flex: 1;
+  font-family: Comfortaa, sans-serif;
+}
+
+.subhead {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 35px;
+  margin-top: 20px;
+}
+
+@font-face {
+  font-family: 'Pacifico';
+  src: url('../../Assets/fonts/Pacifico/Pacifico.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Comfortaa';
+  src: url('../../Assets/fonts/Comfortaa/Comfortaa.ttf') format('truetype');
+  font-weight: 102;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../../Assets/fonts/Roboto_Mono/RobotoMono.ttf') format('truetype');
+  font-weight: 101;
+  font-style: normal;
+}
+
+.ctaButton {
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  background: var(--Call-to-Action, #a259ff);
+  display: flex;
+  margin-top: 30px;
+  min-height: 60px;
+  gap: 12px;
+  padding: 0 50px;
+  font: 700 22px/1.6 Comfortaa, sans-serif;
+  color: white;
+  text-decoration: none;
+  order: 2; 
+}
+
+.ctaIcon {
+  aspect-ratio: 1;
+  object-fit: contain;
+  width: 20px;
+}
+
+.ctaText {
+  margin: auto 0;
+  color: white;
+  cursor: pointer;
+}
+
+.additionalInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 30px;
+  justify-content: start;
+}
+
+.highlightedNft {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  color: white;
+  font: 700 22px/1.6 Comfortaa, sans-serif;
+  max-width: 500px; 
+  flex-shrink: 0; 
+}
+
+.highlightedNft:hover {
+  transform: scale(1.05);
+}
+.h2{
+  color: white;
+}
+
+.nftImage {
+  aspect-ratio: 1.27;
+  object-fit: cover;
+  width: 100%;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border: 2px solid #6e6e6e;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nftInfo {
+  background: var(--Background---Secondary, #3b3b3b);
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px;
+  border-radius: 0 0 20px 20px;
+  color: white;
+}
+
+.artistCard {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.avatarWrapper {
+  display: flex;
+  width: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarImage {
+  aspect-ratio: 1;
+  object-fit: contain;
+  width: 100%;
+}
+
+.artistName {
+  font-family: Comfortaa, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  word-wrap: normal;
+}
+
+@media (max-width: 1200px) {
+  .heroSection {
+    padding: 60px 80px;
+    flex-wrap: wrap; 
+  }
+}
+
+@media (max-width: 991px) {
+  .heroSection {
+    flex-direction: column; 
+    padding: 40px 20px;
+  }
+
+  .highlightedNft {
+    order: 2; 
+    max-width: 100%; 
+    margin-top: 20px; 
+    transform: none; 
+  }
+
+  .headline {
+    font-size: 50px;
+    line-height: 60px;
+  }
+
+  .subhead {
+    font-size: 20px;
+  }
+
+  .ctaButton {
+    padding: 0 30px;
+    font-size: 20px;
+  }
+
+  .additionalInfo {
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .nftImage {
+    border-radius: 15px;
+  }
+
+  .nftInfo {
+    padding: 16px 15px;
+  }
+
+  .nftTitle {
+    font-size: 20px;
+    color: white;
+  }
+
+  .artistCard {
+    gap: 8px;
+  }
+
+  .avatarWrapper {
+    width: 20px;
+  }
+
+  .artistName {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroSection {
+    padding: 20px;
+  }
+
+  .headline {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .subhead {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+
+  .highlightedNft {
+    max-width: 100%; 
+    order: 2; 
+  }
+
+  .nftImage {
+    width: 100%; 
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .nftInfo {
+    padding: 12px 10px;
+  }
+
+  .nftTitle {
+    font-size: 18px;
+  }
+
+  .ctaButton {
+    padding: 0 15px;
+    font-size: 18px;
+  }
+
+  .ctaIcon {
+    width: 16px;
+  }
+
+  .ctaText {
+    font-size: 16px;
+  }
+
+  .additionalInfo {
+    gap: 15px;
+    margin-top: 15px;
+    flex-direction: column;
+  }
+  .avatarWrapper {
+    width: 20px;
+  }
+
+  .artistName {
+    font-size: 14px;
+  }
+}
